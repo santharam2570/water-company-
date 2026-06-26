@@ -17,7 +17,7 @@ function writeLines(doc: jsPDF, lines: string[], x: number, y: number, lineHeigh
   return cursor;
 }
 
-export function generateInvoicePdf(invoice: Invoice, customer?: Customer): Uint8Array {
+export function generateInvoicePdf(invoice: Invoice, customer?: Customer): ArrayBuffer {
   const doc = new jsPDF();
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
@@ -226,5 +226,5 @@ export function generateInvoicePdf(invoice: Invoice, customer?: Customer): Uint8
     { align: "center" }
   );
 
-  return new Uint8Array(doc.output("arraybuffer"));
+  return doc.output("arraybuffer");
 }
